@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love Room</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --maroon: #7a1f3d;
+  --pink: #f8c8d8;
+  --cream: #fff6ea;
+  --dark: #4a1c2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--maroon), #a33a5e);
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 500px;
+  opacity: 0;
+  animation: fadeIn 2s 1s forwards;
+}
+
+.enter-btn {
+  margin-top: 40px;
+  padding: 12px 30px;
+  border: none;
+  background: var(--pink);
+  color: var(--maroon);
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+  opacity: 0;
+  animation: fadeIn 2s 2s forwards;
+}
+
+.enter-btn:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.story, .moments, .notes, .surprise {
+  max-width: 800px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.secret-btn {
+  margin-top: 30px;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: 1px solid var(--maroon);
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.secret-btn:hover {
+  background: var(--maroon);
+  color: white;
+}
+
+.surprise {
+  display: none;
+}
+
+.footer {
+  background: var(--maroon);
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); }
+  100% { transform: translateY(-10vh) scale(1.2); }
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>Hey you… ❤️</h1>
+  <p>
+    Before you scroll any further, just know this little corner of the internet  
+    was built quietly… carefully… just for one person.  
+    (Yes, that person is you.)
+  </p>
+  <button class="enter-btn" onclick="scrollToSection()">Open Your Gift</button>
+</section>
+
+<section id="story">
+  <div class="story">
+    <h2>Our Story (So Far)</h2>
+
+    <div class="card">
+      It still feels funny thinking about how it all started.  
+      From awkward conversations… to suddenly not being able to stop talking.  
+      Somewhere between “just friends” and “wait… is this something more?”  
+      you slowly became my favorite person.
+    </div>
+
+    <div class="card">
+      I love how nothing dramatic happened.  
+      No fireworks. No movie scene.  
+      Just two people choosing each other a little more every day.  
+      And honestly? That’s even better.
+    </div>
+
+    <div class="card">
+      And yes… I still remember that one silly moment  
+      when we laughed way too hard at something that wasn’t even that funny.  
+      That’s when I knew — I want more of *this*.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="moments">
+    <h2>The Little Things I Miss The Most</h2>
+
+    <div class="card">
+      The way you randomly send memes at the worst possible timing.  
+      (I pretend to be annoyed. I’m not.)
+    </div>
+
+    <div class="card">
+      The way your voice changes when you’re sleepy.  
+      It’s unfairly adorable.
+    </div>
+
+    <div class="card">
+      The quiet moments.  
+      No big conversation.  
+      Just comfort.  
+      That kind of peace is rare.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="notes">
+    <h2>Things I Secretly Love About You</h2>
+
+    <div class="card">
+      The way you care more than you admit.
+    </div>
+
+    <div class="card">
+      Your slightly dramatic reactions.  
+      (Yes, I notice. Yes, I love it.)
+    </div>
+
+    <div class="card">
+      How you try to act cool…  
+      but melt when I tease you.
+    </div>
+
+    <button class="secret-btn" onclick="revealSurprise()">Press Me (If You’re Brave)</button>
+  </div>
+</section>
+
+<section class="surprise" id="surpriseSection">
+  <div class="surprise-content">
+    <h2>The Part I Don't Say Enough</h2>
+
+    <div class="card">
+      Thank you.  
+      For existing.  
+      For choosing me.  
+      For staying.
+    </div>
+
+    <div class="card">
+      I don’t promise a perfect future.  
+      But I do promise effort.  
+      Communication.  
+      Growth.  
+      And choosing you again tomorrow.
+    </div>
+
+    <div class="card">
+      I hope one day we look back at this version of us  
+      and smile at how young and hopeful we were.  
+      And realize we made it even further than we imagined.
+    </div>
+
+    <div class="card">
+      I love you.  
+      Not loudly.  
+      Not dramatically.  
+      Just steadily.  
+      Constantly.  
+      Deeply.
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  Made with love ❤️ — Just for you.
+</div>
+
+<script>
+
+function scrollToSection() {
+  document.getElementById("story").scrollIntoView({ behavior: "smooth" });
+}
+
+function revealSurprise() {
+  const section = document.getElementById("surpriseSection");
+  section.style.display = "flex";
+  section.scrollIntoView({ behavior: "smooth" });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.story, .moments, .notes').forEach(section => {
+  observer.observe(section);
+});
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
